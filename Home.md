@@ -81,7 +81,7 @@ curl -i -X POST     -H "Content-Type: application/json"     -d '{
 "database.user":"debezium",
 "database.password":"Tirzok_123",
 "database.dbname" : "pdbtest",
-"table.include.list": "demouser.employees",
+"table.include.list": "debezium.employees",
 "topic.prefix":"server_oracle",
 "schema.history.internal.kafka.topic":"schmhistory.core_banking",
 "schema.history.internal.kafka.bootstrap.servers":"localhost:9092"
