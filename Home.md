@@ -1,7 +1,10 @@
 # CDC ORACLE TO POSTGRES
 ##   Install oracle 11 or default 
 <pre>
-  apt install default-jre
+  apt install jdk-17
+</pre>
+<pre>
+https://drive.google.com/file/d/1eRXcfnqRzVusEQDNcCfAhjEp2NEXwNyz/view?usp=sharing
 </pre>
 ## Dowload kafka and Oracle Debizium Connector 
 <pre>
