@@ -89,3 +89,26 @@ curl -i -X POST     -H "Content-Type: application/json"     -d '{
    }'     http://localhost:8083/connectors
   
 </pre>
+#### For Sink Connector 
+
+<pre>
+curl -X POST   -H "Content-Type: application/json"   -d '{
+    "name": "oracle-emp-to-pg-sink-connector",
+    "config": {
+      "connector.class": "io.debezium.connector.jdbc.JdbcSinkConnector",
+      "tasks.max": "1",
+      "connection.url": "jdbc:postgresql://192.168.122.78/core_banking_audit",
+      "connection.username": "demouser",
+      "connection.password": "hahMiek8joh9mohy9doo",
+      "insert.mode": "insert",
+      "schema.evolution": "basic",
+      "auto.create": "true",
+      "auto.evolve": "true",
+      "topics": "server_oracle.DEBEZIUM.EMPLOYEES",
+      "transforms": "unwrap",
+      "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+      "transforms.unwrap.delete.handling.mode": "rewrite",
+      "transforms.unwrap.add.fields": "op:action,db:src_db,table:src_relation,source.ts_ms:src_commit_time,ts_ms:sink_store_time"
+    }
+}' http://localhost:8083/connectors
+</pre>
